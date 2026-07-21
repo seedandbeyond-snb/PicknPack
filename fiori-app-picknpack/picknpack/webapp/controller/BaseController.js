@@ -1545,7 +1545,8 @@ sap.ui.define([
 						"U_LotNumber": sObj.sourcePkgData.U_LotNumber,
 						"U_Micro": sObj.U_Micro,
 						"U_Potency": sObj.U_Potency,
-						"U_FloorPrice": sObj.U_FloorPrice
+						"U_FloorPrice": sObj.U_FloorPrice,
+						"U_Sourced": sObj.U_Sourced
 					}],
 					"DocumentLinesBinAllocations": [{
 						"BinAbsEntry": Number(AbslocationEntry),
@@ -1556,7 +1557,7 @@ sap.ui.define([
 
 				payLoadInventoryExit = {
 					"BPL_IDAssignedToInvoice": jsonModel.getProperty("/sLinObj").U_Branch,
-					"Comments": "Manage Packages - New Packages",
+					"Comments": "Pick Pack  - New Packages",
 					"DocumentLines": []
 				};
 				payLoadInventoryExit.DocumentLines.push({

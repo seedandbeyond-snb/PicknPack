@@ -517,6 +517,9 @@ sap.ui.define([
 			var sFilter = "&$filter=DocumentStatus eq 'bost_Open' and DocNum eq " + sOrder;
 			var sort = "&$sort=DocNum"
 				//this.readServiecLayer("/b1s/v2/Orders" + sSelect + sFilter, function (orderData) {
+
+				jsonModel.setProperty("/TransferTemDocLines", []);
+				
 			this.readServiecLayer("/b1s/v2/Orders(" + DocEntry + ")", function (orderData) {
 				if (orderData.DocumentLines.length > 0) {
 					var batchNumbersData = [];
@@ -578,8 +581,6 @@ sap.ui.define([
 					}
 
 					jsonModel.setProperty("/transTemplate/shiptoInput", orderData.AddressExtension.U_METRCS);
-				} else {
-					jsonModel.setProperty("/TransferTemDocLines", []);
 				}
 				jsonModel.setProperty("/tableBusy", false);
 			});
@@ -1111,7 +1112,9 @@ sap.ui.define([
 					}
 				});
 				var filters = this.getBatchNumbersData(batchNumbersData);
+				jsonModel.setProperty("/busyView", true);
 				that.readServiecLayer("/b1s/v2/sml.svc/CV_GH_BATCHQUERY_VW" + filters, function (data) {
+					jsonModel.setProperty("/busyView", false);
 					if (data.value.length > 0) {
 						var batchDetailsData = [];
 
