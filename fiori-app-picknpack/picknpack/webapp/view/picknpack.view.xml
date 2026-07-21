@@ -1,0 +1,101 @@
+<mvc:View controllerName="com.9b.picknpack.controller.picknpack" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f"
+	xmlns:commons="sap.suite.ui.commons" xmlns:core="sap.ui.core" xmlns:layout="sap.ui.layout" xmlns:table="sap.ui.table"
+	xmlns:fb="sap.ui.comp.filterbar" xmlns:tnt="sap.tnt">
+	<f:DynamicPage id="dynamicPageId" showFooter="true" class="dyPage custFDynamicPageTitle" busy="{jsonModel>/busyView}">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:content>
+					<FlexBox direction="Row" justifyContent="SpaceAround" alignItems="Center">
+						<Text text="{i18n>Navigateto}" width="5rem"></Text>
+						<Select id="navigate" width="14rem" change="onChanageNavigate" forceSelection="false">
+							<!--<core:Item key="Strain" text="{i18n>StrainList}"/>-->
+							<core:Item key="ClonePlanner" text="Immature Plants"/>
+							<!--<core:Item key="VegPlanner" text="{i18n>VegPlanner}"/>-->
+							<core:Item key="FlowerPlanner" text="Flower Plants"/>
+							<core:Item key="Harvest" text="Harvested"/>
+							<core:Item key="MotherPlanner" text="Mother Plants"/>
+							<core:Item key="DestroyedPlants" text="{i18n>DestroyedPlants}"/>
+							<core:Item key="Waste" text="{i18n>RecordWaste}"/>
+						</Select>
+					</FlexBox>
+				</f:content>
+				<f:actions>
+					<Title text="{i18n>Location}:"></Title>
+					<SearchField width="23rem" id="locDropDown" search="onSearchLicense" enableSuggestions="true" suggestionItems="{jsonModel>/licenseList}"
+						suggest="onSuggestLocation" value="{jsonModel>/selectedLocationDesc}">
+						<SuggestionItem text="{jsonModel>BinCode} - {jsonModel>U_MetrcLicense}"/>
+					</SearchField>
+					<Button icon="sap-icon://refresh" press="refreshData"/>
+				</f:actions>
+				<f:navigationActions>
+					<tnt:InfoLabel class="metrcItem" text="{jsonModel>/METRCText}" colorScheme="{jsonModel>/METRCColorCode}" visible="{jsonModel>/MetrcOnOff}"/>
+					<tnt:InfoLabel class="metrcItem" text="{jsonModel>/METRCKey}" colorScheme="{jsonModel>/METRCColorKey}" visible="{jsonModel>/MetrcOnOff}"/>
+					<Button text="{jsonModel>/refreshText}" type="Transparent" enabled="false" class="lastUpdate" width="13rem"/>
+				</f:navigationActions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:content>
+			<FlexBox height="100%" class="fullHeight" direction="Column" visible="{= ${device>/system/phone} ? false : true}">
+				<table:Table id="inTakeTable" selectionMode="Single" visibleRowCountMode="Auto" columnMove="columnMove"
+					rows="{path:'jsonModel>/OrdersData', sorter : { path : 'U_NDRDT', descending : true }}" cellClick="cellClick"
+					rowSelectionChange="handleRowSelection">
+					<table:extension>
+						<OverflowToolbar>
+							<Title class="tableTitle" id="tableHeader" text="Items"/>
+							<ToolbarSpacer/>
+							<MultiInput width="25rem" placeholder="{i18n>Search}" tokenUpdate="tokenUpdateMultiInput" submit="onSubmitMultiInput" showValueHelp="false"
+								liveChange="onChangeMultiInput" id="searchFieldTable" enableMultiLineMode="true"/>
+							<Button text="Clear All Filters" press="clearAllFilters"/>
+							<Text class="sapMTBSeparator"/>
+							<Button type="Default" press="handleTransferTemplate" text="Create Transfer"/>
+						</OverflowToolbar>
+					</table:extension>
+					<table:columns>
+						<table:Column sortProperty="DocNum" filterProperty="DocNum">
+							<Label text="Document No" design="Bold" wrapping="true"/>
+							<table:template>
+								<Text text="{jsonModel>DocNum}"/>
+							</table:template>
+						</table:Column>
+						<table:Column sortProperty="CreationDate" filterProperty="CreationDate">
+							<Label text="Created Date" design="Bold"/>
+							<table:template>
+								<Text text="{path:'jsonModel>CreationDate',formatter:'.formatter.dateDisplay'}" wrapping="true"/>
+							</table:template>
+						</table:Column>
+						<table:Column sortProperty="DocDueDate" filterProperty="DocDueDate">
+							<Label text="Delivery Date" design="Bold"/>
+							<table:template>
+								<Text text="{path:'jsonModel>DocDueDate',formatter:'.formatter.dateDisplay'}" wrapping="true"/>
+							</table:template>
+						</table:Column>
+						<table:Column sortProperty="CardCode" filterProperty="CardCode">
+							<Label text="Customer Code" design="Bold" wrapping="true"/>
+							<table:template>
+								<Text text="{jsonModel>CardCode}"/>
+							</table:template>
+						</table:Column>
+						<table:Column sortProperty="CardName" filterProperty="CardName">
+							<Label text="Customer Name" design="Bold" wrapping="true"/>
+							<table:template>
+								<Text text="{jsonModel>CardName}"/>
+							</table:template>
+						</table:Column>
+					</table:columns>
+				</table:Table>
+			</FlexBox>
+		</f:content>
+		<f:footer>
+			<OverflowToolbar>
+				<Bar>
+					<contentLeft>
+						<Button id="resPop" icon="sap-icon://information" press="handleOpenPopOver" ariaHasPopup="Dialog"/>
+					</contentLeft>
+					<contentRight>
+						<Text text="{jsonModel>/versionInfo}"/>
+					</contentRight>
+				</Bar>
+			</OverflowToolbar>
+		</f:footer>
+	</f:DynamicPage>
+</mvc:View>

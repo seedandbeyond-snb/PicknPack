@@ -1,0 +1,9 @@
+{
+    "tiles": [
+      {
+        "text": "Pick Pack",
+        "subtitle": "",
+        "icon": "sap-icon://general-leave-request"
+      }
+    ]
+  }
