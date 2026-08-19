@@ -58,7 +58,7 @@ sap.ui.define([
 		canItemData: function (items) {
 			var jsonModel = this.getOwnerComponent().getModel("jsonModel");
 			return new Promise(function (fnResolve, fnReject) {
-					var batchUrl = [];
+				var batchUrl = [];
 				var fieldsItem = "&$select=" + ["ItemCode", "ItemName", "U_ISCANNABIS"].join();
 				$.each(items, function (i, sObj) {
 					var filters = "?$filter=ItemCode eq '" + sObj.ItemCode + "'";
@@ -89,6 +89,7 @@ sap.ui.define([
 			sap.ui.core.BusyIndicator.show(0);
 			this.readServiecLayer("/b1s/v2/sml.svc/CV_GH_BATCHQUERY_VW" + filters, function (data) {
 				sap.ui.core.BusyIndicator.hide();
+				this.getView().setBusy(false);
 				jsonModel.setProperty("/packagesData", data.value);
 			});
 		},
@@ -128,22 +129,9 @@ sap.ui.define([
 						jsonModel.setProperty("/selectedLocationDesc", compressedLisence[0].BinCode + " - " + compressedLisence[0].U_MetrcLicense);
 						jsonModel.refresh(true);
 						that.loadMasterData(compressedLisence[0].U_MetrcLocation);
-						//that.loadLocationData();
-						//	that.loadPkgData();
 					} else {
 						jsonModel.setProperty("/busyView", false);
 						sap.m.MessageBox.error("Locations not available for this user");
-						// jsonModel.setProperty("/licenseList", data.value);
-						// authModel.setProperty("/licenseList", data.value);
-						// jsonModel.setProperty("/sLinObj", data.value[0]);
-						// authModel.setProperty("/selectedLicense", data.value[0].U_MetrcLicense);
-						// jsonModel.setProperty("/selectedLicense", data.value[0].U_MetrcLicense);
-						// jsonModel.setProperty("/selectedLocation", data.value[0].U_MetrcLocation);
-						// jsonModel.setProperty("/selectedBincode", data.value[0].BinCode);
-						// jsonModel.setProperty("/selectedBranchNUM", data.value[0].U_Branch);
-						// jsonModel.setProperty("/selectedLocationDesc", data.value[0].BinCode + " - " + data.value[0].U_MetrcLicense);
-						// that.loadMasterData(data.value[0].U_MetrcLocation);
-						//that.loadLocationData();
 					}
 				});
 			});
@@ -212,7 +200,7 @@ sap.ui.define([
 				jsonModel.setProperty("/refreshState", "Success");
 				that.byId("tableHeader").setText("Orders (" + data.value.length + ")");
 				jsonModel.setProperty("/OrdersData", data.value);
-				that.getView().setBusy(false);
+				//that.getView().setBusy(false);
 			});
 			this.loadPkgData();
 		},
@@ -517,9 +505,7 @@ sap.ui.define([
 			var sFilter = "&$filter=DocumentStatus eq 'bost_Open' and DocNum eq " + sOrder;
 			var sort = "&$sort=DocNum"
 				//this.readServiecLayer("/b1s/v2/Orders" + sSelect + sFilter, function (orderData) {
-
-				jsonModel.setProperty("/TransferTemDocLines", []);
-				
+			jsonModel.setProperty("/TransferTemDocLines", []);
 			this.readServiecLayer("/b1s/v2/Orders(" + DocEntry + ")", function (orderData) {
 				if (orderData.DocumentLines.length > 0) {
 					var batchNumbersData = [];
@@ -1114,7 +1100,7 @@ sap.ui.define([
 				var filters = this.getBatchNumbersData(batchNumbersData);
 				jsonModel.setProperty("/busyView", true);
 				that.readServiecLayer("/b1s/v2/sml.svc/CV_GH_BATCHQUERY_VW" + filters, function (data) {
-					jsonModel.setProperty("/busyView", false);
+					//jsonModel.setProperty("/busyView", false);
 					if (data.value.length > 0) {
 						var batchDetailsData = [];
 
@@ -1148,12 +1134,15 @@ sap.ui.define([
 								that.getModel("jsonModel").setProperty("/driverDataphoneNUM", "");
 								that.getModel("jsonModel").setProperty("/shiptoInput", "");
 								transTemDialog.close();
+								that.getView().setBusy(false);
+								jsonModel.setProperty("/busyView", false);
 							}
 						});
 
 					}
 				});
-			}.bind(that), payloadTransfer, "POST", transTemDialog);
+				//}.bind(that), payloadTransfer, "POST", transTemDialog);
+			}.bind(that), payloadTransfer, "POST");
 
 		},
 		templateTransClose: function () {
