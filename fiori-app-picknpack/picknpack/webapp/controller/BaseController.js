@@ -1482,7 +1482,7 @@ sap.ui.define([
 				// "PostingDate": cDate,
 				// "DueDate": cDate,
 				"Warehouse": sObj.WarehouseCode,
-				"Remarks": "Pick Pack - New Package",
+				"Remarks": "Pick Pack - Create Transfer",
 				"ProductionOrderLines": [{
 						"ItemNo": sObj.ItemCode, // selected item
 						"DistributionRule": "PROC",
@@ -1508,7 +1508,7 @@ sap.ui.define([
 				});
 				payLoadInventoryEntry = {
 					"BPL_IDAssignedToInvoice": jsonModel.getProperty("/sLinObj").U_Branch,
-					"Comments": "Pick Pack - Transfer - New Package",
+					"Comments": "Pick Pack - Create Transfer",
 					"DocumentLines": []
 				};
 				payLoadInventoryEntry.DocumentLines.push({
@@ -1546,7 +1546,12 @@ sap.ui.define([
 						"U_Micro": sObj.U_Micro,
 						"U_Potency": sObj.U_Potency,
 						"U_FloorPrice": sObj.U_FloorPrice,
-						"U_Sourced": sObj.U_Sourced
+						"U_Sourced": sObj.sourcePkgData.U_Sourced,
+						"U_Processing": sObj.sourcePkgData.U_Processing,
+						"U_Condition": sObj.sourcePkgData.U_Condition,
+						"U_FlowerGrade": sObj.sourcePkgData.U_FlowerGrade,
+						
+						
 					}],
 					"DocumentLinesBinAllocations": [{
 						"BinAbsEntry": Number(AbslocationEntry),
@@ -1557,7 +1562,7 @@ sap.ui.define([
 
 				payLoadInventoryExit = {
 					"BPL_IDAssignedToInvoice": jsonModel.getProperty("/sLinObj").U_Branch,
-					"Comments": "Pick Pack  - New Packages",
+					"Comments": "Pick Pack - Create Transfer",
 					"DocumentLines": []
 				};
 				payLoadInventoryExit.DocumentLines.push({

@@ -45,7 +45,7 @@ sap.ui.define([
 			this.setModel(appModel, "appModel");
 
 			var jsonModel = new JSONModel({
-				versionInfo: "v1.124.64",
+				versionInfo: "v1.124.66",
 				strainList: [],
 				createMode: false,
 				serLayerbaseUrl: "https://ghdev.seedandbeyond.com:20100",
@@ -53,7 +53,7 @@ sap.ui.define([
 					//"CompanyDB": "__QAS",
 					"CompanyDB": "DEV",
 					"UserName": "aag11163",
-					"Password": "#!GLaSs@HoUsE!#9101075!#"
+					"Password": "#!GLaSs@HoUsE!#9101075!#3"
 				},
 
 				//set the app navigation URL model
